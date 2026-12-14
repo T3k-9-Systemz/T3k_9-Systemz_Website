@@ -1,167 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
- <head>
-  <!-- Document metadata and title -->
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   BPS-analyzer &mdash; T3K_9 Systemz
-  </title>
-  <!-- Browser tab icons -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BPS Analyzer | T3k_9 Systemz</title>
+  <meta name="description" content="A computer vision prototype for measuring robot scoring rates from FRC match footage.">
+  <meta name="theme-color" content="#060a10">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="shortcut icon" href="../assets/favicon.ico">
+  <link rel="preload" as="font" href="../fonts/orbitron.ttf" type="font/ttf" crossorigin>
+  
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body>
+<a class="jump" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html" aria-label="T3k_9 Systemz home"><img alt="T3k_9 Systemz" width="2172" height="724" src="../assets/t3k9-systemz-horizontal-logo.png"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="../index.html">Home</a>
+      <a href="../services.html">Services</a>
+      <a aria-current="page" href="../projects/index.html">Projects</a>
+      <a href="../about.html">About</a>
+    </div>
+    <div class="navtools">
+      <a class="github" href="https://github.com/T3k-9-Systemz" aria-label="GitHub profile"><svg class="icon i-git" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16 1.5a14.8 14.8 0 0 0-4.7 28.84c.75.14 1.01-.32 1.01-.72v-2.76c-4.1.89-4.97-1.74-4.97-1.74-.67-1.72-1.64-2.18-1.64-2.18-1.34-.92.1-.9.1-.9 1.48.1 2.26 1.52 2.26 1.52 1.32 2.25 3.45 1.6 4.3 1.22.13-.95.51-1.6.94-1.97-3.28-.37-6.74-1.64-6.74-7.3 0-1.62.58-2.94 1.53-3.97-.15-.37-.66-1.88.15-3.92 0 0 1.24-.39 4.07 1.52a14.1 14.1 0 0 1 7.4 0c2.82-1.91 4.06-1.52 4.06-1.52.82 2.04.3 3.55.15 3.92a5.74 5.74 0 0 1 1.53 3.97c0 5.68-3.47 6.92-6.76 7.29.53.46 1 1.36 1 2.74v4.07c0 .4.26.87 1.02.72A14.8 14.8 0 0 0 16 1.5Z"/></svg></a>
+      <a class="contactlink" href="../contact.html"><svg class="icon i-email" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="m4 7 12 10L28 7"/></svg>Contact</a>
+      <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks"><svg class="icon i-menu" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h26M3 16h26M3 24h26"/></svg><svg class="icon i-close" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l22 22M27 5 5 27"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main id="main">
 
-  <!-- External fonts and stylesheets -->
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-  <link href="../site.css" rel="stylesheet"/>
- </head>
- <body>
-  <!-- Site header and navigation -->
-  <header>
-   <!-- Primary navigation -->
-   <nav>
-    <a aria-label="T3K_9 Systemz home" class="brandmark brandmark-image" href="../index.html">
-     <img alt="T3K_9 Systemz" src="../assets/t3k9-systemz-horizontal-logo.png"/>
-    </a>
-    <div class="navlinks">
-     <a href="../index.html">
-      Home
-     </a>
-     <a href="index.html">
-      Projects
-     </a>
-     <a href="../about.html">
-      About
-     </a>
+<section class="wrap log">
+  <div class="trail"><a href="index.html">Projects</a><span>/</span>Software</div>
+  <div class="loghead">
+    <div class="description">
+      <div class="meta">May 2026<span>Prototype</span></div>
+      <h1>BPS Analyzer</h1><p>A computer vision prototype for measuring robot scoring rates from FRC match footage.</p>
+      <ul class="tags"><li>React</li><li>Flask</li><li>YOLOv8</li></ul>
+      <div class="actions"><a class="btn secondary" href="https://github.com/T3k-9-Systemz/BPS-analyzer"><svg class="icon i-git" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16 1.5a14.8 14.8 0 0 0-4.7 28.84c.75.14 1.01-.32 1.01-.72v-2.76c-4.1.89-4.97-1.74-4.97-1.74-.67-1.72-1.64-2.18-1.64-2.18-1.34-.92.1-.9.1-.9 1.48.1 2.26 1.52 2.26 1.52 1.32 2.25 3.45 1.6 4.3 1.22.13-.95.51-1.6.94-1.97-3.28-.37-6.74-1.64-6.74-7.3 0-1.62.58-2.94 1.53-3.97-.15-.37-.66-1.88.15-3.92 0 0 1.24-.39 4.07 1.52a14.1 14.1 0 0 1 7.4 0c2.82-1.91 4.06-1.52 4.06-1.52.82 2.04.3 3.55.15 3.92a5.74 5.74 0 0 1 1.53 3.97c0 5.68-3.47 6.92-6.76 7.29.53.46 1 1.36 1 2.74v4.07c0 .4.26.87 1.02.72A14.8 14.8 0 0 0 16 1.5Z"/></svg>View source</a><a class="textlink" href="../contact.html?type=question&amp;project=bps-analyzer">Ask about this build</a></div>
     </div>
-   </nav>
-  </header>
-  <!-- BPS-analyzer -->
-  <section class="masthead">
-   <span class="eyebrow">
-    MAY 2026 &middot; PROTOTYPE
-   </span>
-   <h1>
-    BPS-analyzer
-   </h1>
-   <p class="lede">
-    An AI scouting tool aiming to extract BPS, cycle time, and climb success from 2026 FRC match video.
-   </p>
-  </section>
-  <!-- Main page content -->
-  <main class="wrap project-layout">
-   <div>
-    <!-- Problem / context -->
-    <section class="project-section">
-     <h2>
-      Problem / context
-     </h2>
-     <p>
-      Manual scouting is time-consuming. This prototype explores automatic extraction of match metrics directly from video.
-     </p>
-    </section>
-    <!-- Design / approach -->
-    <section class="project-section">
-     <h2>
-      Design / approach
-     </h2>
-     <p>
-      The system combines a React/Vite frontend, Python/Flask backend, and YOLOv8 detection.
-     </p>
-    </section>
-    <!-- Engineering decisions -->
-    <section class="project-section">
-     <h2>
-      Engineering decisions
-     </h2>
-     <p>
-      The documented architecture separates a React/Vite frontend from a Python/Flask backend and uses YOLOv8 for detection. The source does not specify the model-training, tracking, or metric-calculation design.
-     </p>
-    </section>
-    <!-- Constraints -->
-    <section class="project-section">
-     <h2>
-      Constraints
-     </h2>
-     <p>
-      This was an ambitious scope for a solo build, spanning a web interface, backend, computer vision, and video-derived FRC metrics.
-     </p>
-    </section>
-    <!-- Implementation -->
-    <section class="project-section">
-     <h2>
-      Implementation
-     </h2>
-     <p>
-      React, Vite, Python, Flask, YOLOv8, and computer vision.
-     </p>
-    </section>
-    <!-- Status / results -->
-    <section class="project-section">
-     <h2>
-      Status / results
-     </h2>
-     <p>
-      <strong>
-       Prototype.
-      </strong>
-      The aim is to track BPS, cycle time, and climb success from match video; validated performance is not documented in the source material.
-     </p>
-    </section>
-    <!-- Lessons learned -->
-    <section class="project-section">
-     <h2>
-      Lessons learned
-     </h2>
-     <p>
-      It was a good lesson in sizing projects realistically.
-     </p>
-    </section>
-   </div>
-   <!-- Project record -->
-   <aside class="aside card">
-    <h2>
-     Project record
-    </h2>
-    <p>
-     <strong>
-      Status:
-     </strong>
-     Prototype
-    </p>
-    <div class="meta">
-     <span class="chip">
-      React
-     </span>
-     <span class="chip">
-      Flask
-     </span>
-     <span class="chip">
-      YOLOv8
-     </span>
-     <span class="chip">
-      Computer Vision
-     </span>
+    <figure class="viewer" data-name="BPS Analyzer">
+      <div class="illustration vision" aria-hidden="true"><svg viewBox="0 0 400 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#1c4f71" fill="#071623"><path d="M0 142h400v88H0Z"/><path d="M0 171h400M0 202h400M40 142l-84 90m146-90-60 90m110-90-22 90m90-90 12 90m58-90 46 90m12-90 90 90"/></g>
+<g stroke="#4fc4ff" stroke-width="2"><path d="M122 153l11-38h86l7 32M140 112l-15-45h121l-26 45m-78-7h82m-82-11h85m-89-12h93M150 113l21 33 22-33 20 33M207 112l51-57 9 9-38 56M232 90l14 10m-3-22 14 11" fill="#112b47"/><path d="M104 143h151l9 17H102Z" fill="#116bb2"/><path stroke="white" d="M122 151h16m63 0h30"/><circle cx="129" cy="166" r="7" fill="#030b14"/><circle cx="232" cy="166" r="7" fill="#030b14"/></g>
+<path d="M90 69V42h29m126 0h33v27m0 88v26h-33m-124 0H90v-26" stroke="#36eace" stroke-width="2"/>
+<g fill="#ffb34a" stroke="#ffdd79"><circle cx="273" cy="45" r="6"/><circle cx="312" cy="26" r="6"/><circle cx="356" cy="27" r="6"/></g>
+<path d="M265 53q49-53 119-14" stroke="#ffe1ab" stroke-dasharray="2 6"/><g stroke="#fff1ac"><rect x="263" y="35" width="20" height="20"/><rect x="302" y="16" width="20" height="20"/><rect x="346" y="17" width="20" height="20"/></g></svg></div>
+      
+    </figure>
+  </div>
+  <div class="notes"><section><h2>What can match footage tell us?</h2><p>Counting game pieces by hand makes it hard to compare robots across matches. I started this prototype to see whether video could help estimate balls per second, cycle time and climb success.</p></section>
+<section><h2>The video pipeline</h2><p>The interface uses React and Vite. A Python backend built with Flask handles analysis, with YOLOv8 for object detection. Turning detections across multiple frames into a single count is the central challenge.</p></section>
+<section><h2>What’s left to prove</h2><p>A reliable scouting tool needs to handle changing camera angles and robots blocking one another. This is a prototype, and I haven’t established a verified accuracy figure.</p></section></div>
+  
+</section><section class="closing"><div class="wrap"><div><h2>Have a project in mind?</h2><p>Send me a rough sketch, a project brief, or just a question.</p></div><div class="actions"><a class="btn primary" href="../contact.html?type=project"><svg class="icon i-email" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="m4 7 12 10L28 7"/></svg>Start a project</a><a class="btn secondary" href="../contact.html?type=question">Ask a question</a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footlinks">
+      <a class="brand" href="../index.html" aria-label="T3k_9 Systemz home"><img alt="T3k_9 Systemz" width="2172" height="724" src="../assets/t3k9-systemz-horizontal-logo.png"></a>
+      <nav aria-label="Footer"><a href="../services.html">Services</a><a href="../projects/index.html">Projects</a><a href="../projects/t3k9-arkade.html">Arkade</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+      <a class="replay" href="../boot.html"><svg class="icon i-boot" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v13m-7-9a13 13 0 1 0 14 0"/></svg>Replay boot</a>
     </div>
-    <a class="button" href="https://github.com/T3k-9-Systemz/BPS-analyzer">
-     GitHub repository &nearrow;
-    </a>
-    <div class="doc-slot">
-     <strong>
-      Visuals &amp; documentation
-     </strong>
-     <br/>
-     Add UI captures, system diagram, detection examples, and evaluation notes here.
-    </div>
-   </aside>
-  </main>
-  <!-- Site footer -->
-  <footer>
-   <div class="wrap">
-    &copy; 2026 Everett Pulskamp &mdash; T3K_9 Systemz
-   </div>
-  </footer>
- </body>
+    <div class="legal"><span>© 2026 Everett Pulskamp · T3k_9 Systemz</span><a href="https://github.com/T3k-9-Systemz/T3k_9-Systemz_Website/blob/main/LICENSE">Non-Commercial Attribution License</a></div>
+  </div>
+</footer>
+</body>
 </html>
+

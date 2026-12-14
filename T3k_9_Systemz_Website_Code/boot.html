@@ -1,0 +1,351 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System boot | T3k_9 Systemz</title><link rel="icon" href="assets/favicon.png"><style>@font-face{font-family:Plex;src:url(fonts/ibmplexmono.ttf)}:root{--bg:#050709;--blue:#39caff;--line:#173a56;--blue-dim:#193449;--amber:#ffb454;--text-dim:#a6bbc9}body{margin:0;background:#050709;color:white;font-family:Plex,monospace}html.booting{overflow:hidden}
+  #boot{position:fixed;inset:0;z-index:999;background:#050709;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;overflow:hidden}
+  #boot.boot-hide{animation:apertureOut .6s cubic-bezier(.7,0,.3,1) forwards}
+  @keyframes apertureOut{0%{clip-path:circle(150% at 50% 55%)}100%{clip-path:circle(0% at 50% 55%)}}
+
+  #boot .crtflash{position:absolute;inset:0;background:#dfeeff;z-index:5;transform-origin:50% 50%;
+    animation:crtflash .5s cubic-bezier(.3,0,.4,1) forwards}
+  @keyframes crtflash{0%{transform:scaleY(.002);opacity:1}35%{transform:scaleY(.008);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  #boot .hexbg{position:absolute;inset:-10%;opacity:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 0 L56 16 L56 49 L28 65 L0 49 L0 16 Z' fill='none' stroke='%231c4a73' stroke-width='1'/%3E%3C/svg%3E");
+    background-size:56px 98px;animation:hexin 1s ease forwards .45s, hexdrift 18s linear infinite .45s}
+  @keyframes hexin{to{opacity:.5}}
+  @keyframes hexdrift{from{transform:translateY(0)}to{transform:translateY(-98px)}}
+  #boot .scanlines{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 3px)}
+  #boot .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%, transparent 40%, #050709 96%)}
+  #boot .noise{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
+  #boot .tear{position:absolute;left:0;right:0;height:3px;background:var(--blue);opacity:0;z-index:7;
+    pointer-events:none;mix-blend-mode:screen;transform:scaleX(0)}
+  #boot .tear.on{opacity:.9;transform:scaleX(1);transition:transform .07s steps(3)}
+  #boot .blackout{position:absolute;inset:0;background:#000;opacity:0;z-index:9;pointer-events:none}
+  #boot .blackout.on{opacity:1}
+
+  #boot .stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px;
+    transition:opacity .2s}
+  #boot .rig{position:relative;width:220px;height:220px}
+  #boot .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--blue-dim);opacity:0;animation:ringin .5s ease forwards}
+  #boot .ring.r2{inset:18px;animation-delay:.15s}
+  #boot .ring.r3{inset:-14px;border-style:dashed;animation:ringin .5s ease forwards, spin 14s linear infinite;animation-delay:.25s,.25s}
+  @keyframes ringin{to{opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #boot .rig .logo{position:absolute;inset:0;width:100%;height:100%;transition:filter .1s}
+  #boot .rig img.logo-img{
+    border-radius:50%;object-fit:cover;display:block;
+    filter:drop-shadow(0 0 16px rgba(74,163,255,.45));
+    clip-path:inset(0 0 100% 0);
+    animation:logoreveal 1.5s cubic-bezier(.65,0,.35,1) forwards .3s;
+  }
+  @keyframes logoreveal{to{clip-path:inset(0 0 0% 0)}}
+  #boot .rig .scanbar{
+    position:absolute;left:6%;right:6%;height:3px;background:var(--blue);
+    box-shadow:0 0 14px 2px rgba(74,163,255,.9);border-radius:2px;opacity:0;top:0%;
+    animation:scanmove 1.5s cubic-bezier(.65,0,.35,1) forwards .3s;
+  }
+  @keyframes scanmove{0%{top:2%;opacity:1}92%{opacity:1}100%{top:96%;opacity:0}}
+  #boot .trace{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.5s cubic-bezier(.65,0,.35,1) forwards .55s;
+    filter:drop-shadow(0 0 6px rgba(74,163,255,.6))}
+  #boot .chip{fill:#0d1219;stroke:var(--blue-dim);stroke-width:1;opacity:0;animation:popin .3s ease forwards}
+  #boot .pin{fill:var(--blue);opacity:0;animation:popin .25s ease forwards}
+  #boot .node{fill:var(--bg);stroke:var(--blue);stroke-width:2;opacity:0;animation:popin .35s ease forwards}
+  #boot .fill9{fill:var(--blue);opacity:0;animation:fadein .5s ease forwards;animation-delay:1.55s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fadein{to{opacity:1}}
+  @keyframes popin{to{opacity:1}}
+
+  /* prompt phase */
+  #boot .promptscreen{position:absolute;inset:0;z-index:4;background:#050709;display:flex;align-items:center;
+    padding-left:8%;opacity:0;pointer-events:none;transition:opacity .15s;font-family:'Plex',monospace}
+  #boot .promptline{font-size:1rem;color:#c7d1dc}
+  #boot .promptline .ps{color:var(--blue)}
+  #boot .promptline .cursor{display:inline-block;width:8px;height:16px;background:var(--blue);margin-left:2px;vertical-align:-3px;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* telemetry */
+  #boot .telemetry{position:absolute;top:50%;left:50%;width:520px;transform:translate(-50%,-50%);
+    display:flex;justify-content:space-between;pointer-events:none;opacity:0;transition:opacity .3s}
+  @media (max-width:640px){#boot .telemetry{display:none}}
+  #boot .scope,#boot .caliper{width:150px;background:#0b0f14;border:1px solid var(--line);border-radius:6px;
+    padding:8px 10px;font-family:'Plex',monospace;font-size:.62rem;color:var(--text-dim)}
+  #boot .scope svg{width:100%;height:34px;display:block;margin-top:4px}
+  #boot .scope path{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-dasharray:220;stroke-dashoffset:220;
+    animation:draw 1.6s ease-in-out infinite alternate}
+  #boot .caliper .readout{font-size:1.05rem;color:var(--blue);letter-spacing:.02em;margin-top:4px}
+  #boot .caliper .readout .unit{font-size:.6rem;color:var(--text-dim);margin-left:3px}
+
+  #boot .console{font-family:'Plex',monospace;font-size:.72rem;line-height:1.55;color:var(--text-dim);
+    width:300px;min-height:150px;opacity:0;transition:opacity .3s}
+  #boot .console div{opacity:0;animation:lineup .3s ease forwards;white-space:nowrap;overflow:hidden}
+  #boot .console .ok{color:var(--blue)}
+  #boot .console .warn{color:var(--amber)}
+  #boot .console .addr{color:#4a5568;margin-right:6px}
+  .term-cursor{display:inline-block;width:6px;height:11px;background:var(--blue);margin-left:2px;
+    animation:blink 1s step-end infinite;vertical-align:-1px}
+  @keyframes lineup{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+  #boot .bar-wrap{width:300px;opacity:0;transition:opacity .3s}
+  #boot .bar-top{display:flex;justify-content:space-between;font-family:'Plex',monospace;font-size:.62rem;color:var(--text-dim);margin-bottom:5px}
+  #boot .bar-track{width:100%;display:flex;gap:2px}
+  #boot .bar-track .seg{flex:1;height:4px;background:var(--line);border-radius:1px}
+  #boot .bar-track .seg.on{background:var(--blue);box-shadow:0 0 6px rgba(74,163,255,.7)}
+  #boot .skip{font-family:'Plex',monospace;font-size:.6rem;letter-spacing:.06em;color:var(--text-dim);opacity:0;transition:opacity .3s}
+
+  /* phase visibility */
+  #boot[data-phase="prompt"] .rig{opacity:0}
+  #boot[data-phase="prompt"] .promptscreen{opacity:1;pointer-events:auto}
+  #boot[data-phase="boot"] .promptscreen{opacity:0}
+  #boot[data-phase="boot"] .console,
+  #boot[data-phase="boot"] .bar-wrap,
+  #boot[data-phase="boot"] .skip,
+  #boot[data-phase="boot"] .telemetry{opacity:1;pointer-events:auto}
+
+  /* mild continuous artifacting during boot phase */
+  #boot.glitching .noise{opacity:.55;animation:noiseflicker .12s steps(2) infinite}
+  @keyframes noiseflicker{50%{opacity:.18}}
+  #boot.glitching .stage{animation:glitchshake .16s steps(2) infinite}
+  @keyframes glitchshake{0%{transform:translate(0,0)}20%{transform:translate(-4px,1px) skewX(1.2deg)}40%{transform:translate(3px,-1px) skewX(-1deg)}60%{transform:translate(-2px,1px)}80%{transform:translate(3px,0)}100%{transform:translate(0,0)}}
+  #boot.glitching .rig .logo{filter:drop-shadow(-2.5px 0 0 rgba(255,45,90,.75)) drop-shadow(2.5px 0 0 rgba(45,220,255,.75)) drop-shadow(0 0 6px rgba(74,163,255,.6))}
+
+  /* VIOLENT intro glitch */
+  #boot.megaglitch .noise{opacity:.9;animation:meganoise .05s steps(2) infinite}
+  @keyframes meganoise{50%{opacity:.35}}
+  #boot.megaglitch .rig{animation:megashake .06s steps(2) infinite}
+  @keyframes megashake{0%{transform:translate(0,0) scale(1)}20%{transform:translate(-10px,4px) skewX(4deg)}40%{transform:translate(9px,-6px) skewX(-4deg)}60%{transform:translate(-7px,3px) scale(1.02)}80%{transform:translate(8px,-2px)}100%{transform:translate(0,0)}}
+  #boot.megaglitch .rig .logo{filter:drop-shadow(-7px 0 0 rgba(255,30,80,.95)) drop-shadow(7px 0 0 rgba(30,225,255,.95)) drop-shadow(0 0 14px rgba(74,163,255,.9))}
+  #boot.megaglitch .hexbg{filter:hue-rotate(40deg) saturate(2)}
+  #boot.megaglitch .scanlines{opacity:1}
+
+  @media (prefers-reduced-motion: reduce){#boot{display:none !important}}
+#boot .skip{opacity:1;font-size:14px}#boot{cursor:pointer}#boot .crtflash{display:none}#boot.megaglitch .noise,#boot.glitching .noise{animation:none;opacity:.24}#boot .tear.on{opacity:.25} .skip-now{color:white;position:fixed;bottom:22px;right:22px;z-index:1100;font:14px Plex,monospace} </style></head><body><a class="skip-now" href="index.html">Skip intro</a>
+  <div aria-hidden="true" data-phase="logo" id="boot" role="presentation">
+   <div class="crtflash">
+   </div>
+   <div class="hexbg">
+   </div>
+   <div class="scanlines">
+   </div>
+   <div class="vignette">
+   </div>
+   <div class="tear" id="tear1">
+   </div>
+   <div class="tear" id="tear2">
+   </div>
+   <div class="noise">
+   </div>
+   <div class="blackout" id="blackout">
+   </div>
+   <div class="promptscreen">
+    <div class="promptline">
+     <span class="ps">
+      t3k9@systemz
+     </span>
+     :
+     <span class="ps">
+      ~$
+     </span>
+     &nbsp;
+     <span id="typedCmd">
+     </span>
+     <span class="cursor">
+     </span>
+    </div>
+   </div>
+   <div class="stage">
+    <div class="rig">
+     <div class="ring r1">
+     </div>
+     <div class="ring r2">
+     </div>
+     <div class="ring r3">
+     </div>
+     <img alt="T3K_9 Systemz logo" class="logo logo-img" src="assets/emblem.png"/>
+     <div class="scanbar">
+     </div>
+    </div>
+    <div class="console" id="bootConsole">
+    </div>
+    <div class="bar-wrap">
+     <div class="bar-top">
+      <span>
+       SYSTEM BOOT
+      </span>
+      <span id="bootPct">
+       0%
+      </span>
+     </div>
+     <div class="bar-track" id="bootBar">
+     </div>
+    </div>
+    <div class="skip">
+     PRESS ESC TO SKIP
+    </div>
+   </div>
+   <div class="telemetry">
+    <div class="scope">
+     CH1&nbsp;&nbsp;2.00V&nbsp;&nbsp;500ns
+     <svg viewbox="0 0 140 34">
+      <path d="M0,17 L15,17 L20,4 L28,30 L36,4 L44,30 L52,17 L60,17 L65,4 L73,30 L81,4 L89,30 L97,17 L140,17">
+      </path>
+     </svg>
+    </div>
+    <div class="caliper">
+     TOLERANCE&nbsp;CHECK
+     <div class="readout" id="caliperReadout">
+      0.000
+      <span class="unit">
+       in
+      </span>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+(function(){
+  var boot = document.getElementById('boot');
+  if(!boot) return;
+  document.documentElement.classList.add('booting');
+  var tear1 = document.getElementById('tear1');
+  var tear2 = document.getElementById('tear2');
+  var blackout = document.getElementById('blackout');
+  var allTimers = [];
+  function T(fn, ms){ var id = setTimeout(fn, ms); allTimers.push(id); return id; }
+
+  function skipAll(){
+    allTimers.forEach(clearTimeout);
+    if(window._t9GlitchLoop) clearInterval(window._t9GlitchLoop);
+    if(window._t9MegaLoop) clearInterval(window._t9MegaLoop);
+    boot.classList.add('boot-hide');
+    document.documentElement.classList.remove("booting"); setTimeout(function(){location.replace("index.html")},520);
+    setTimeout(function(){ if(boot.parentNode) boot.parentNode.removeChild(boot); }, 650);
+    boot.removeEventListener('click', skipAll);
+  }
+  boot.addEventListener('click', skipAll); document.addEventListener('keydown', function(e){if(['Enter','Escape',' '].includes(e.key))skipAll()});
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ skipAll(); return; }
+
+  // ---- PHASE 1: logo draws (CSS handles the draw-in itself, ~2.6s) ----
+  T(function(){ startMegaGlitch(); }, 2650);
+
+  // ---- PHASE 2: violent artifacting ----
+  function startMegaGlitch(){
+    boot.classList.add('megaglitch');
+    var flickerCount = 0;
+    window._t9MegaLoop = setInterval(function(){
+      flickerCount++;
+      tear1.style.top = (Math.random()*90)+'%'; tear1.classList.add('on');
+      tear2.style.top = (Math.random()*90)+'%'; tear2.classList.add('on');
+      if(false){ blackout.classList.add('on'); } else { blackout.classList.remove('on'); }
+      T(function(){ tear1.classList.remove('on'); tear2.classList.remove('on'); }, 40);
+    }, 225);
+    T(function(){
+      clearInterval(window._t9MegaLoop);
+      blackout.classList.add('on');
+      boot.classList.remove('megaglitch');
+      T(startPrompt, 160);
+    }, 800);
+  }
+
+  // ---- PHASE 3: command prompt ----
+  function startPrompt(){
+    boot.setAttribute('data-phase','prompt');
+    T(function(){ blackout.classList.remove('on'); }, 30);
+    var cmd = './boot_t3k9_systemz.sh --init';
+    var el = document.getElementById('typedCmd');
+    var i = 0;
+    function typeChar(){
+      if(i <= cmd.length){
+        el.textContent = cmd.slice(0, i);
+        i++;
+        T(typeChar, 38 + Math.random()*35);
+      } else {
+        T(startBootPhase, 550);
+      }
+    }
+    T(typeChar, 150);
+  }
+
+  // ---- PHASE 4: existing telemetry boot sequence ----
+  function startBootPhase(){
+    boot.setAttribute('data-phase','boot');
+    var phaseStart = performance.now();
+
+    var lines = [
+      {t:'T3K_9 SYSTEMZ  //  BIOS v2.6', d:100, addr:''},
+      {t:'mem check ......... 0000-FFFF OK', d:550, addr:'0x00'},
+      {t:'cpu ............... T9-CORE @ 4.2GHz', d:1050, addr:'0x04'},
+      {t:'[OK] PCB fabrication module', d:1650, ok:true, addr:'0x14'},
+      {t:'[OK] Firmware toolchain', d:2250, ok:true, addr:'0x28'},
+      {t:'[OK] FRC 9271 telemetry link', d:2850, ok:true, addr:'0x3C'},
+      {t:'[OK] CAD / KiCad bridge', d:3450, ok:true, addr:'0x50'},
+      {t:'calibrating oscilloscope ch1', d:4050, addr:'0x5A'},
+      {t:'zeroing digital caliper', d:4650, addr:'0x5E'},
+      {t:'WARN: signal jitter detected', d:5350, warn:true, addr:'0x62'},
+      {t:'[OK] jitter compensated', d:5950, ok:true, addr:'0x62'},
+      {t:'mounting workshop.img', d:6650, addr:'0x64'},
+      {t:'loading project index (7 builds)', d:7350, addr:'0x70'},
+      {t:'linking T3K_9 SYSTEMZ brand assets', d:8050, addr:'0x74'},
+      {t:'loading T3k_9 Systemz', d:8850, addr:'0x78'}
+    ];
+    var consoleEl = document.getElementById('bootConsole');
+    lines.forEach(function(line, i){
+      T(function(){
+        var prevCur = consoleEl.querySelector('.term-cursor');
+        if(prevCur) prevCur.remove();
+        var d = document.createElement('div');
+        if(line.ok) d.className = 'ok';
+        if(line.warn) d.className = 'warn';
+        var addr = line.addr ? '<span class="addr">'+line.addr+'</span>' : '';
+        d.innerHTML = addr + line.t + (i === lines.length-1 ? '<span class="term-cursor"></span>' : '');
+        consoleEl.appendChild(d);
+      }, line.d);
+    });
+
+    var barTrack = document.getElementById('bootBar');
+    var SEGCOUNT = 24;
+    for(var s=0;s<SEGCOUNT;s++){ var seg=document.createElement('div'); seg.className='seg'; barTrack.appendChild(seg); }
+    var segs = barTrack.querySelectorAll('.seg');
+    var pctEl = document.getElementById('bootPct');
+    var BOOT_MS = 10500;
+    var raf;
+    function tick(now){
+      var elapsed = now - phaseStart;
+      var pct = Math.min(1, elapsed/BOOT_MS);
+      var onCount = Math.floor(pct*SEGCOUNT);
+      for(var i=0;i<SEGCOUNT;i++){ segs[i].classList.toggle('on', i<onCount); }
+      pctEl.textContent = Math.floor(pct*100)+'%';
+      if(pct<1) raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+
+    var caliperEl = document.getElementById('caliperReadout');
+    var target = 8.396;
+    var cStart = performance.now();
+    function tickCaliper(now){
+      var elapsed = now - cStart;
+      var p = Math.min(1, elapsed/6000);
+      var eased = 1 - Math.pow(1-p,3);
+      var val = p>=1 ? target.toFixed(3) : (Math.random()*3 + eased*target).toFixed(3);
+      caliperEl.innerHTML = val + '<span class="unit">in</span>';
+      if(p<1) requestAnimationFrame(tickCaliper);
+    }
+    requestAnimationFrame(tickCaliper);
+
+    // subtle ongoing artifacting through the rest of boot
+    window._t9GlitchLoop = setInterval(function(){
+      boot.classList.add('glitching');
+      tear1.style.top=(10+Math.random()*70)+'%'; tear2.style.top=(10+Math.random()*70)+'%';
+      tear1.classList.add('on'); tear2.classList.add('on');
+      T(function(){ boot.classList.remove('glitching'); tear1.classList.remove('on'); tear2.classList.remove('on'); }, 140+Math.random()*100);
+    }, 1300+Math.random()*700);
+
+    T(function(){
+      cancelAnimationFrame(raf);
+      skipAll();
+    }, BOOT_MS);
+  }
+})();
+</script></body></html>

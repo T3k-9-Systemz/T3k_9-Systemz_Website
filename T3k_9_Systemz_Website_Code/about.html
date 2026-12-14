@@ -1,131 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
- <head>
-  <!-- Document metadata and title -->
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   About &mdash; T3K_9 Systemz
-  </title>
-  <!-- Browser tab icons -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About Everett Pulskamp | T3k_9 Systemz</title>
+  <meta name="description" content="Meet the engineering student and founder behind T3k_9 Systemz.">
+  <meta name="theme-color" content="#060a10">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="preload" as="font" href="fonts/orbitron.ttf" type="font/ttf" crossorigin>
+  
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="jump" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="T3k_9 Systemz home"><img alt="T3k_9 Systemz" width="2172" height="724" src="assets/t3k9-systemz-horizontal-logo.png"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="projects/index.html">Projects</a>
+      <a aria-current="page" href="about.html">About</a>
+    </div>
+    <div class="navtools">
+      <a class="github" href="https://github.com/T3k-9-Systemz" aria-label="GitHub profile"><svg class="icon i-git" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16 1.5a14.8 14.8 0 0 0-4.7 28.84c.75.14 1.01-.32 1.01-.72v-2.76c-4.1.89-4.97-1.74-4.97-1.74-.67-1.72-1.64-2.18-1.64-2.18-1.34-.92.1-.9.1-.9 1.48.1 2.26 1.52 2.26 1.52 1.32 2.25 3.45 1.6 4.3 1.22.13-.95.51-1.6.94-1.97-3.28-.37-6.74-1.64-6.74-7.3 0-1.62.58-2.94 1.53-3.97-.15-.37-.66-1.88.15-3.92 0 0 1.24-.39 4.07 1.52a14.1 14.1 0 0 1 7.4 0c2.82-1.91 4.06-1.52 4.06-1.52.82 2.04.3 3.55.15 3.92a5.74 5.74 0 0 1 1.53 3.97c0 5.68-3.47 6.92-6.76 7.29.53.46 1 1.36 1 2.74v4.07c0 .4.26.87 1.02.72A14.8 14.8 0 0 0 16 1.5Z"/></svg></a>
+      <a class="contactlink" href="contact.html"><svg class="icon i-email" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="m4 7 12 10L28 7"/></svg>Contact</a>
+      <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks"><svg class="icon i-menu" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h26M3 16h26M3 24h26"/></svg><svg class="icon i-close" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l22 22M27 5 5 27"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main id="main">
 
-  <!-- External fonts and stylesheets -->
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-  <link href="site.css" rel="stylesheet"/>
- </head>
- <body>
-  <!-- Site header and navigation -->
-  <header>
-   <!-- Primary navigation -->
-   <nav>
-    <a aria-label="T3K_9 Systemz home" class="brandmark brandmark-image" href="index.html">
-     <img alt="T3K_9 Systemz" src="assets/t3k9-systemz-horizontal-logo.png"/>
-    </a>
-    <div class="navlinks">
-     <a href="index.html">
-      Home
-     </a>
-     <a href="projects/index.html">
-      Projects
-     </a>
-     <a aria-current="page" href="about.html">
-      About
-     </a>
+<section class="wrap about">
+  <div class="about-main">
+    <div class="eyebrow">Founder of T3k_9 Systemz</div>
+    <h1>Everett Pulskamp</h1>
+    <p class="lead">I’m an engineering student and maker in Southern California. I started T3k_9 Systemz to give my projects a home.</p>
+    <h2>From robotics to my own designs</h2>
+    <p>On FRC Team 9271, the Electromechanical Porpoises from the Upper Atmosphere, I work on electrical systems and manufacturing. A lot of my projects start with something I wish I had in the shop.</p>
+    <p>For my first macropad, I adapted existing firmware and made layers for robotics and CAD. For <a href="projects/makopad-mk1.html">MakoPad Mk1</a>, I wanted to design the board itself. That meant thinking about how the switches, display, wiring and case would fit together.</p>
+    <h2>Where I’m taking T3k_9 Systemz</h2>
+    <p>I’m building an independent hardware and software business, one project at a time. Today I take on select freelance work. My longer-term goal is to turn the most useful designs into original products other people can use.</p>
+    <div class="actions"><a class="btn primary" href="contact.html"><svg class="icon i-email" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="m4 7 12 10L28 7"/></svg>Contact me</a><a class="textlink" href="services.html">Explore services</a></div>
+  </div>
+  <aside><div class="emblem"><img src="assets/emblem.png" width="520" height="520" alt="T3k_9 Systemz emblem"></div><h2>My toolkit</h2><p>KiCad, Autodesk Fusion, QMK, Python, Java and React</p><h2>Elsewhere</h2><div class="social"><a class="textlink" href="https://github.com/T3k-9-Systemz">GitHub</a><a class="textlink" href="https://www.youtube.com/channel/UCVz6PQNW-De76_JRlTXo1yw/">YouTube</a><a class="textlink" href="https://www.instagram.com/ev_of_all_trades/">Instagram</a><a class="textlink" href="https://www.linkedin.com/in/everett-pulskamp-b85a10320/">LinkedIn</a></div></aside>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footlinks">
+      <a class="brand" href="index.html" aria-label="T3k_9 Systemz home"><img alt="T3k_9 Systemz" width="2172" height="724" src="assets/t3k9-systemz-horizontal-logo.png"></a>
+      <nav aria-label="Footer"><a href="services.html">Services</a><a href="projects/index.html">Projects</a><a href="projects/t3k9-arkade.html">Arkade</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+      <a class="replay" href="boot.html"><svg class="icon i-boot" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v13m-7-9a13 13 0 1 0 14 0"/></svg>Replay boot</a>
     </div>
-   </nav>
-  </header>
-  <!-- Everett Pulskamp -->
-  <section class="masthead">
-   <span class="eyebrow">
-    ABOUT
-   </span>
-   <h1>
-    Everett Pulskamp
-   </h1>
-   <p class="lede">
-    Engineering student building electronics, robots, and software under the T3K_9 Systemz name.
-   </p>
-  </section>
-  <!-- Main page content -->
-  <main class="wrap">
-   <div class="project-layout">
-    <div>
-     <!-- What I build -->
-     <section class="project-section">
-      <h2>
-       What I build
-      </h2>
-      <p>
-       I'm based in Laguna Niguel, CA and care about anything with a circuit board or a chassis: electronics, PCB design, robotics programming, and manufacturing.
-      </p>
-      <p>
-       Most of my hands-on work happens through FRC Team 9271, the Electromechanical Porpoises from the Upper Atmosphere, where I focus on the electrical and manufacturing side of the robot. Outside competition season, I build tools for teammates and smaller solo projects to keep learning.
-      </p>
-     </section>
-     <!-- Current toolkit -->
-     <section class="project-section">
-      <h2>
-       Current toolkit
-      </h2>
-      <div class="meta">
-       <span class="chip">
-        KiCad
-       </span>
-       <span class="chip">
-        Fusion 360
-       </span>
-       <span class="chip">
-        QMK
-       </span>
-       <span class="chip">
-        Python
-       </span>
-       <span class="chip">
-        Java
-       </span>
-       <span class="chip">
-        React
-       </span>
-      </div>
-     </section>
-    </div>
-    <!-- Elsewhere -->
-    <aside class="aside card">
-     <h2>
-      Elsewhere
-     </h2>
-     <p>
-      <a href="https://github.com/T3k-9-Systemz">
-       GitHub &nearrow;
-      </a>
-     </p>
-     <p>
-      <a href="https://www.youtube.com/channel/UCVz6PQNW-De76_JRlTXo1yw/">
-       YouTube &nearrow;
-      </a>
-     </p>
-     <p>
-      <a href="https://www.instagram.com/ev_of_all_trades/">
-       Instagram &nearrow;
-      </a>
-     </p>
-     <p>
-      <a href="https://www.linkedin.com/in/everett-pulskamp-b85a10320/">
-       LinkedIn &nearrow;
-      </a>
-     </p>
-    </aside>
-   </div>
-  </main>
-  <!-- Site footer -->
-  <footer>
-   <div class="wrap">
-    &copy; 2026 Everett Pulskamp &mdash; T3K_9 Systemz
-   </div>
-  </footer>
- </body>
+    <div class="legal"><span>© 2026 Everett Pulskamp · T3k_9 Systemz</span><a href="https://github.com/T3k-9-Systemz/T3k_9-Systemz_Website/blob/main/LICENSE">Non-Commercial Attribution License</a></div>
+  </div>
+</footer>
+</body>
 </html>
+
