@@ -79,7 +79,12 @@ if (form) {
   const projectFields = $('.projectfields');
   const feedback = $('.draft-feedback');
   const fallback = $('.manual');
-  const recipient = $('#address').textContent.trim();
+  const inboxes = $$('.emailrow');
+  const recipientLabel = $('#recipient');
+  function recipientForTopic() {
+    const row = inboxes.find(item => item.dataset.topics.split(' ').includes(type.value));
+    return $('a', row || inboxes[0]).textContent.trim();
+  }
   const knownProjects = {
   "makopad-mk1": "MakoPad Mk1",
   "canendr": "canENDR",
@@ -99,7 +104,17 @@ if (form) {
   setFromQuery(service, 'service');
   function selectedName(field) { return field.options[field.selectedIndex].textContent.trim(); }
   let automaticSubject = '';
+  const prompts = {
+    question: ['What would you like to know?', 'What are you curious about?'],
+    project: ['A short project title', 'What should it do? Include any size limits, parts or design constraints.'],
+    collaboration: ['What should we build together?', 'Tell me about your idea and how I could help.'],
+    support: ['What do you need help with?', 'Which project are you using? Tell me where you got stuck and what you’ve tried.'],
+    bug: ['What went wrong?', 'Which project is affected? Include steps to reproduce the issue, what you expected and what happened instead.']
+  };
   function syncForm() {
+    recipientLabel.textContent = recipientForTopic();
+    fallback.hidden = true;
+    feedback.textContent = '';
     const paid = type.value === 'project';
     projectFields.hidden = !paid;
     for(const field of $$('input,select', projectFields)) field.disabled = !paid;
@@ -108,8 +123,9 @@ if (form) {
     if (type.value === 'question' && projectName) next = 'Question about ' + projectName;
     if (!topic.value.trim() || topic.value === automaticSubject) topic.value = next;
     automaticSubject = next;
-    topic.placeholder = paid ? 'A short project title' : type.value === 'collaboration' ? 'What should we build together?' : 'What would you like to know?';
-    message.placeholder = paid ? 'What should it do? Include any size limits, parts or design constraints.' : type.value === 'collaboration' ? 'Tell me about your idea and how I could help.' : 'What are you curious about?';
+    const [subjectHint, messageHint] = prompts[type.value] || prompts.question;
+    topic.placeholder = subjectHint;
+    message.placeholder = messageHint;
   }
   type.addEventListener('change', syncForm);
   service.addEventListener('change', syncForm);
@@ -120,22 +136,26 @@ if (form) {
   });
   syncForm();
   form.hidden = false;
-  const copyButton = $('.copyaddress');
-  copyButton.hidden = false;
-  copyButton.addEventListener('click', async () => {
-    const status = $('.copyfeedback');
-    try {
-      await navigator.clipboard.writeText(recipient);
-      status.textContent = 'Email address copied.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents($('#address'));
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = 'Address selected. Use your device’s Copy command.';
-    }
-  });
+  const status = $('.copyfeedback');
+  for (const row of inboxes) {
+    const address = $('a', row);
+    const copyButton = $('.copyaddress', row);
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      const email = address.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        status.textContent = email + ' copied.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Address selected. Use your device’s Copy command.';
+      }
+    });
+  }
 
   function draft() {
     for (const field of $$('[required]', form)) {
@@ -143,6 +163,7 @@ if (form) {
     }
     if(!form.reportValidity()) return;
     const field = key => form.elements.namedItem(key).value.trim();
+    const recipient = recipientForTopic();
     const subject = '[T3k_9 Systemz] ' + selectedName(type) + ' | ' + field('subject');
     const lines = ['Hi Everett,', '', field('message')];
     if(type.value === 'project') {

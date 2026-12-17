@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Contact Everett | T3k_9 Systemz</title>
-  <meta name="description" content="Ask a question, discuss a collaboration or send a freelance project brief to Everett Pulskamp.">
+  <title>Contact | T3k_9 Systemz</title>
+  <meta name="description" content="Contact Everett at T3k_9 Systemz with questions, freelance projects, collaboration ideas, support requests or bug reports.">
   <meta name="theme-color" content="#060a10">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
   <link rel="preload" as="font" href="fonts/orbitron.ttf" type="font/ttf" crossorigin>
   
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=contact-2">
+  <script src="site.js?v=contact-2" defer></script>
 </head>
 <body>
 <a class="jump" href="#main">Skip to content</a>
@@ -37,19 +37,43 @@
   <section class="reach-intro">
     <div class="eyebrow">Contact</div>
     <h1>Get in touch</h1>
-    <p class="lead">Have a question about a build or an idea for a project? Write to me directly or put together an email here.</p>
-    <div class="emailrow"><a id="address" href="mailto:evpulskamp35@gmail.com">evpulskamp35@gmail.com</a><button type="button" class="copyaddress" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon i-copy" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="18" height="19" rx="3"/><path d="M21 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h.5"/></svg></button></div>
+    <p class="lead">Email me directly or choose a topic in the form to start a draft.</p>
+    <ul class="inboxes" aria-label="Email addresses">
+      <li class="emailrow" data-topics="question">
+        <div><span>General questions</span><a id="address" href="mailto:contact@t3k-9.systems">contact@t3k-9.systems</a></div>
+        <button type="button" class="copyaddress" aria-label="Copy contact@t3k-9.systems" title="Copy contact@t3k-9.systems" hidden><svg class="icon i-copy" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="18" height="19" rx="3"/><path d="M21 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h.5"/></svg></button>
+      </li>
+      <li class="emailrow" data-topics="project collaboration">
+        <div><span>Freelance projects &amp; collaborations</span><a href="mailto:projects@t3k-9.systems">projects@t3k-9.systems</a></div>
+        <button type="button" class="copyaddress" aria-label="Copy projects@t3k-9.systems" title="Copy projects@t3k-9.systems" hidden><svg class="icon i-copy" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="18" height="19" rx="3"/><path d="M21 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h.5"/></svg></button>
+      </li>
+      <li class="emailrow" data-topics="support">
+        <div><span>Technical support</span><a href="mailto:support@t3k-9.systems">support@t3k-9.systems</a></div>
+        <button type="button" class="copyaddress" aria-label="Copy support@t3k-9.systems" title="Copy support@t3k-9.systems" hidden><svg class="icon i-copy" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="18" height="19" rx="3"/><path d="M21 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h.5"/></svg></button>
+      </li>
+      <li class="emailrow" data-topics="bug">
+        <div><span>Bug reports</span><a href="mailto:bugs@t3k-9.systems">bugs@t3k-9.systems</a></div>
+        <button type="button" class="copyaddress" aria-label="Copy bugs@t3k-9.systems" title="Copy bugs@t3k-9.systems" hidden><svg class="icon i-copy" width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="18" height="19" rx="3"/><path d="M21 6V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a3 3 0 0 0 3 3h.5"/></svg></button>
+      </li>
+    </ul>
     <div class="copyfeedback" role="status"></div>
     <div class="availability"><span></span>Open to select freelance projects</div>
     <p class="availability-note">For freelance work, I’ll review the scope and let you know whether I can take it on. Pricing and timing depend on the project.</p>
   </section>
   <section class="compose" aria-labelledby="compose-title">
-    <noscript><p>Use the email link on this page to reach me directly.</p></noscript>
+    <noscript><p>Use any of the email links on this page to reach me directly.</p></noscript>
     <form id="draft" hidden>
       <h2 id="compose-title">Write an email</h2>
       <label class="field">What’s this about?
-        <select id="type" name="type"><option value="question">General question</option><option value="project">Freelance project</option><option value="collaboration">Collaboration</option></select>
+        <select id="type" name="type" aria-describedby="draft-to">
+          <option value="question">General question</option>
+          <option value="project">Freelance project</option>
+          <option value="collaboration">Collaboration</option>
+          <option value="support">Technical support</option>
+          <option value="bug">Bug report</option>
+        </select>
       </label>
+      <p class="draft-to" id="draft-to" aria-live="polite" aria-atomic="true">To <strong id="recipient"></strong></p>
       <div class="projectfields" hidden>
         <label class="field">Service
           <select name="service" id="service"><option value="">Not sure yet</option><option value="pcb">PCB Design</option><option value="firmware">Embedded Systems</option><option value="cad">3D CAD & Prototyping</option><option value="software">Software Tools</option><option value="multiple">Multiple services</option></select>

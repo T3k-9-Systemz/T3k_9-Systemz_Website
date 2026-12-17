@@ -160,13 +160,19 @@ svg,img{display:block;max-width:100%}
 .emblem img{width:min(100%,300px);height:auto;mix-blend-mode:screen}
 .social{display:flex;flex-wrap:wrap;gap:14px 20px}
 .reach{grid-template-columns: .87fr 1.13fr;gap:7vw}
-.reach-intro{position:sticky;top:145px}
+@media(min-height:950px){.reach-intro{position:sticky;top:145px}}
 .reach-intro .lead{max-width:39ch}
-.emailrow{display:flex;align-items:center;gap:12px;margin-top:24px}
+.inboxes{list-style:none;margin-top:22px;max-width:23rem;padding:0}
+.emailrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.emailrow+.emailrow{border-top:1px solid var(--line)}
+.emailrow div{min-width:0}
+.emailrow span{display:block;font-size:.88rem;color:var(--soft);line-height:1.4}
+.draft-to{margin-top:8px;font-size:.92rem;overflow-wrap:anywhere}
+.draft-to strong{color:var(--accent);font-weight:560}
 .emailrow a{font-size:clamp(1rem,1.4vw,1.21rem);font-weight:560;overflow-wrap:anywhere}
-.copyaddress{padding:8px;border:1px solid var(--line);border-radius:5px}
+.copyaddress{flex:none;padding:11px;border:1px solid var(--line);border-radius:5px}
 .copyfeedback,.draft-feedback{font-size:.9rem;color:#6fe3c4;line-height:1.4}
-.copyfeedback{min-height:28px;margin-top:6px}.draft-feedback:not(:empty){margin-top:18px}
+.copyfeedback{min-height:28px;margin-top:6px;overflow-wrap:anywhere}.draft-feedback:not(:empty){margin-top:18px}
 .reach-intro .availability{border-top:1px solid var(--line);padding-top:30px}
 .availability-note{margin-top:14px;max-width:43ch}
 .compose{background:#0b121b;border:1px solid #213244;border-radius:10px;padding:clamp(24px,2.8vw,44px)}
